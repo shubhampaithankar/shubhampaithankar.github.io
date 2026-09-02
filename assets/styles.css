@@ -66,7 +66,7 @@
   --t-body: 16px;
   --t-lead: 18px;
   --t-small: 14px;
-  --t-label: 12px;
+  --t-label: 13px;
   --t-data: 13px;
 
   --sp-1: 4px;
@@ -96,37 +96,40 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --surface-base: #17131f;
     --px-checker: #211c2e;
     --surface-raised: #272141;
     --surface-sunken: #17131f;
-    --frame: #f4f2ed;
-    --ink-primary: #f4f2ed;
-    --ink-secondary: #aca5c4;
-    --ink-muted: #9a92b5;
+    --frame: #cfc9dd;
+    --ink-primary: #e6e2dc;
+    --ink-secondary: #b8b1cd;
+    --ink-muted: #a39bbd;
     --accent: #ffcd75;
-    --accent-2: #73eff7;
+    --accent-2: #8fd8e0;
     --accent-wash: #2a2440;
     --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
     --starfield-display: block;
   }
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --surface-base: #17131f;
   --px-checker: #211c2e;
   --surface-raised: #272141;
   --surface-sunken: #17131f;
-  --frame: #f4f2ed;
-  --ink-primary: #f4f2ed;
-  --ink-secondary: #aca5c4;
-  --ink-muted: #9a92b5;
+  --frame: #cfc9dd;
+  --ink-primary: #e6e2dc;
+  --ink-secondary: #b8b1cd;
+  --ink-muted: #a39bbd;
   --accent: #ffcd75;
-  --accent-2: #73eff7;
+  --accent-2: #8fd8e0;
   --accent-wash: #2a2440;
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
   --starfield-display: block;
 }
 :root[data-theme="light"] {
+  color-scheme: light;
   --surface-base: #ede6d5;
   --px-checker: #e5ddc6;
   --surface-raised: #faf6ea;
@@ -257,6 +260,8 @@ html.screens .hero.screen.is-active {
 html.screens .screen-body {
   overflow-y: auto;
   min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-muted) transparent;
 }
 /* Pre-JS-paint initial screen: the head bootstrap stamps data-screen on
    <html> from location.hash before body exists, so this is the only way to
@@ -288,6 +293,7 @@ html.screens[data-screen="top"] .hero {
   }
 }
 .screen-body {
+  padding-top: var(--sp-2);
   padding-bottom: var(--sp-5);
 }
 @media (min-width: 768px) {
@@ -379,7 +385,7 @@ main section h2,
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  margin-bottom: var(--sp-6);
+  margin-bottom: var(--sp-5);
 }
 
 h1,
@@ -601,7 +607,10 @@ h3 {
   image-rendering: pixelated;
 }
 .hero .container {
+  position: relative;
   z-index: 1;
+  background: var(--surface-base);
+  padding-block: var(--sp-5);
 }
 @media (min-width: 768px) {
   .hero {
@@ -858,9 +867,9 @@ h3 {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.65em;
-  width: 5px;
-  height: 1px;
+  top: calc(0.85em - 1px);
+  width: 4px;
+  height: 2px;
   background: var(--ink-muted);
 }
 .details-link {
@@ -873,7 +882,7 @@ h3 {
   letter-spacing: 0.04em;
   text-decoration: none;
   color: var(--accent);
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 .details-link:hover {
   border-bottom-color: var(--accent);
@@ -1116,6 +1125,12 @@ html.screens #contact .footer-bottom {
   font-family: var(--font-mono);
   font-size: var(--t-label);
   color: var(--ink-muted);
+}
+.credits {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
 }
 .footer-bottom a {
   text-decoration: underline;

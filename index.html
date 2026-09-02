@@ -65,7 +65,7 @@
       </div>
       <p class="availability">
         <span class="availability-dot" aria-hidden="true"></span>
-        Open to full-stack roles · worldwide
+        Open to full-stack roles · Singapore / worldwide
         <span class="sep">&middot;</span>
         TypeScript &middot; Node &middot; React &middot; Python
         <span class="blink" aria-hidden="true">&#9660;</span>
@@ -298,6 +298,7 @@
       <p class="footer-off-hours">Off hours: homelab (Raspberry Pi, mini PCs, servers, VPSes), <a class="link-inline ext" href="https://open.spotify.com/artist/0W0ppqkx112oplGcz4Ab1d" target="_blank" rel="noopener noreferrer">making music</a>, cars and bikes, games, movies and anime, reading, fitness.</p>
       <div class="footer-bottom">
         <span>&copy; 2026</span>
+        <span class="credits" id="credits" hidden>CREDITS <span id="credits-value">00000</span></span>
         <a href="https://github.com/shubhampaithankar/shubhampaithankar.github.io" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
       </div>
     </div>
@@ -350,6 +351,30 @@
         }, 1600);
       });
     });
+  })();
+
+  // Visitor counter: fires once per page load against the Cloudflare Worker
+  // in worker/. Never renders a fabricated or zero count; any failure (or the
+  // placeholder URL still being unset) leaves the element hidden.
+  (function () {
+    var COUNTER_ENDPOINT = "https://REPLACE-ME.workers.dev/hit";
+    if (COUNTER_ENDPOINT.indexOf("REPLACE-ME") !== -1) return;
+    var credits = document.getElementById("credits");
+    var valueEl = document.getElementById("credits-value");
+    if (!credits || !valueEl) return;
+
+    fetch(COUNTER_ENDPOINT, { method: "POST" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("bad status");
+        return res.json();
+      })
+      .then(function (data) {
+        var total = data && data.total;
+        if (typeof total !== "number" || !isFinite(total) || total < 0) throw new Error("bad payload");
+        valueEl.textContent = String(Math.floor(total)).padStart(5, "0");
+        credits.hidden = false;
+      })
+      .catch(function () {});
   })();
 
   // Background music: opt-in toggle, low volume, remembered preference.
