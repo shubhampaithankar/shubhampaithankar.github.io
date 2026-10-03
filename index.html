@@ -6,6 +6,12 @@
 <title>Shubham Paithankar — Full-Stack Engineer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231A1C2C%27/%3E%3Cpath fill=%27%23FFCD75%27 d=%27M8 4h16v4H8zM6 8h4v6H6zM8 14h16v4H8zM22 18h4v6h-4zM8 24h16v4H8z%27/%3E%3C/svg%3E">
 <meta name="description" content="Full-stack engineer. TypeScript, Node, React, Python. Ships production code with AI-native tooling. Based in Nagpur/Pune, India." />
+<link rel="canonical" href="https://shubhampaithankar.github.io/" />
+<meta property="og:title" content="Shubham Paithankar — Full-Stack Engineer" />
+<meta property="og:description" content="Full-stack engineer. TypeScript, Node, React, Python. Ships production code with AI-native tooling. Based in Nagpur/Pune, India." />
+<meta property="og:url" content="https://shubhampaithankar.github.io/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
 <link rel="preload" href="assets/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/styles.css" />
@@ -52,23 +58,15 @@
 <main>
   <section class="hero screen" id="top" aria-labelledby="hero-heading">
     <div class="container">
-      <span class="eyebrow">Full-Stack Engineer &middot; Nagpur/Pune, IN</span>
+      <span class="eyebrow">01 — Full-Stack Engineer &middot; Nagpur/Pune, IN</span>
       <h1 id="hero-heading" tabindex="-1">Shubham<br />Paithankar</h1>
-      <p class="lead">Ships production code with AI-native tooling. Likes to tinker, simplify, upgrade, and automate. Currently at Guestara.</p>
+      <p class="lead">Full-stack engineer leading Guestara's guest platform end to end, backend to UI. Ships production code with agentic tooling (Claude Code, MCP).</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-        <div class="link-row">
-          <a class="link-inline ext" href="https://github.com/shubhampaithankar" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="link-inline ext" href="https://linkedin.com/in/shubham-paithankar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="link-inline" href="mailto:shubhampaithankar65@gmail.com">Email</a>
-        </div>
       </div>
       <p class="availability">
         <span class="availability-dot" aria-hidden="true"></span>
         Open to full-stack roles · Singapore / worldwide
-        <span class="sep">&middot;</span>
-        TypeScript &middot; Node &middot; React &middot; Python
-        <span class="blink" aria-hidden="true">&#9660;</span>
       </p>
     </div>
   </section>
@@ -81,23 +79,6 @@
     <div class="screen-body" role="region" aria-label="Work history" tabindex="0">
       <div class="container">
         <div class="work-layout">
-          <!-- ponytail: year-rule ticks are visually-plausible approximations aligned
-               to card order, not JS-measured pixel positions; upgrade to a subgrid +
-               computed offsets if literal date-accuracy is ever required -->
-          <div class="year-rule" aria-hidden="true">
-            <div class="rule-track"></div>
-            <span class="tick" style="top: 0%"></span>
-            <span class="tick-label" style="top: 0%">NOW</span>
-            <span class="tick" style="top: 22%"></span>
-            <span class="tick-label" style="top: 22%">2025</span>
-            <span class="tick tick-boundary" style="top: 40%"></span>
-            <span class="tick-label is-boundary" style="top: 40%">2024</span>
-            <span class="tick tick-boundary" style="top: 68%"></span>
-            <span class="tick-label is-boundary" style="top: 68%">2023</span>
-            <span class="tick" style="top: 100%"></span>
-            <span class="tick-label" style="top: 100%">2022</span>
-          </div>
-
           <ol class="roles">
             <li class="role-card is-current">
               <div class="role-body">
@@ -107,9 +88,16 @@
                 </div>
                 <p class="role-meta">Oct 2024 &ndash; Present &middot; Pune, India</p>
                 <p>Led the guest check-in revamp, adding upsell and integrated payment flows — 35% increase in upsell conversion.</p>
-                <div class="role-details">
-                  <a class="details-link" href="partials/role-guestara.html" hx-get="partials/role-guestara.html" hx-target="closest .role-details" hx-swap="innerHTML">Details &#8599;</a>
-                </div>
+                <details class="role-details">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Led end-to-end revamp of the guest check-in module with upsell and integrated payment flows, lifting upsell conversion 35% and tripling check-in completion; added UIDAI and OCR identity verification, cutting verification time 60%.</li>
+                    <li>Re-engineered the automated guest-messaging (journey) module from the ground up, eliminating missed and duplicate sends and making scheduled guest campaigns reliable at scale.</li>
+                    <li>Unified Facebook, Instagram, and LINE messaging into a single inbox, cutting average guest response time 50%.</li>
+                    <li>Drove agentic AI development adoption with Claude Code: authored team code conventions and AI-workflow practices, and built an internal MCP server used by the team, improving shipping velocity 40% and cutting repetitive manual coding effort 80%.</li>
+                    <li>Refactored API and database access paths and fixed long-standing UI defects, cutting user-reported issues 70%; owned issue escalation across the platform, closing the gap on missed guest tickets.</li>
+                  </ul>
+                </details>
               </div>
               <aside class="sidenote">
                 <ul>
@@ -123,13 +111,65 @@
             <li class="role-card">
               <div class="role-body">
                 <div class="role-head">
+                  <h3>Freelance Software Engineer</h3>
+                </div>
+                <p class="role-meta">Aug 2023 &ndash; Present &middot; Remote / Contract</p>
+                <p>Built a platform for a 5,000+ gamer esports community — realtime leaderboards, analytics, and social features — and shipped it through a GitHub Actions pipeline to a Linux VPS.</p>
+                <details class="role-details">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Real-time leaderboards, performance analytics, and social features in React + Node for a 5,000+ gamer esports community.</li>
+                    <li>GitHub Actions deploy pipeline to a Linux VPS on Apache — 50% faster to production.</li>
+                    <li>Client work across six public repos (2022–23): beatz-discord-client, krayo-filesystem, it-studio, threewaystudio, hanabi, kanban-board.</li>
+                  </ul>
+                </details>
+              </div>
+              <aside class="sidenote">
+                <ul>
+                  <li>React, Node, Angular</li>
+                  <li>Docker, GitHub Actions</li>
+                </ul>
+              </aside>
+            </li>
+
+            <li class="role-card">
+              <div class="role-body">
+                <div class="role-head">
+                  <h3>Web3 Frontend Engineer — Laika AI</h3>
+                </div>
+                <p class="role-meta">Mar 2024 &ndash; Apr 2024 &middot; New Delhi, India</p>
+                <p>Built Chrome-extension pages surfacing the NFTs tied to a Web3 wallet, plus React + Recharts crypto-insight charts — 1.5&times; engagement.</p>
+                <details class="role-details">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Chrome-extension pages displaying the NFTs connected to a given Web3 wallet address.</li>
+                    <li>React + Recharts charts surfacing crypto insights — 1.5&times; increase in user engagement.</li>
+                  </ul>
+                </details>
+              </div>
+              <aside class="sidenote">
+                <ul>
+                  <li>React, Recharts</li>
+                  <li>Web3 wallets, NFTs</li>
+                </ul>
+              </aside>
+            </li>
+
+            <li class="role-card">
+              <div class="role-body">
+                <div class="role-head">
                   <h3>Full Stack Engineer — BlobCity</h3>
                 </div>
                 <p class="role-meta">Aug 2022 &ndash; Apr 2023 &middot; Mumbai, India</p>
                 <p>Enabled real-time monitoring and remote power/GPU control for cloud-book management — cut task-completion time 66%.</p>
-                <div class="role-details">
-                  <a class="details-link" href="partials/role-blobcity.html" hx-get="partials/role-blobcity.html" hx-target="closest .role-details" hx-swap="innerHTML">Details &#8599;</a>
-                </div>
+                <details class="role-details">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Enabled real-time monitoring, remote power control, and GPU tier adjustments for cloud-book management in Angular, cutting task-completion time 66%.</li>
+                    <li>Spearheaded integration of a new data visualization library into the modules single-handedly: 50% hike in loading efficiency.</li>
+                    <li>Modified NodeJS and Java APIs for token updates and validation: 33% reduction in unauthorized access attempts, all requests authenticated.</li>
+                  </ul>
+                </details>
               </div>
               <aside class="sidenote">
                 <ul>
@@ -142,18 +182,21 @@
             <li class="role-card">
               <div class="role-body">
                 <div class="role-head">
-                  <h3>Freelance &middot; Laika AI &middot; Comprinno</h3>
+                  <h3>Frontend Engineer — Comprinno</h3>
                 </div>
-                <p class="role-meta">Nov 2021 &ndash; Apr 2024 &middot; three short engagements</p>
-                <p>Freelance esports platform, a Web3 Chrome extension, and an SPA internship — three short engagements.</p>
-                <div class="role-details">
-                  <a class="details-link" href="partials/role-early.html" hx-get="partials/role-early.html" hx-target="closest .role-details" hx-swap="innerHTML">Details &#8599;</a>
-                </div>
+                <p class="role-meta">Nov 2021 &ndash; Feb 2022 &middot; Bangalore, India</p>
+                <p>Designed and built interactive Angular SPAs for the Tevico product — 1.25&times; user interaction.</p>
+                <details class="role-details">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Interactive single-page apps in Angular for the Tevico product — 1.25&times; user interaction.</li>
+                    <li>Rolled out the latest security patches across the product's Angular applications.</li>
+                  </ul>
+                </details>
               </div>
               <aside class="sidenote">
                 <ul>
-                  <li>React, Node, Angular</li>
-                  <li>Docker, GitHub Actions</li>
+                  <li>Angular, SPA</li>
                 </ul>
               </aside>
             </li>
@@ -173,6 +216,32 @@
       <div class="container">
         <ul class="project-grid">
           <li class="project-card">
+            <h3><a class="title-link" href="https://playstop.pages.dev" target="_blank" rel="noopener noreferrer">PlayStop</a></h3>
+            <p>Self-serve slot-booking for a 15-station gaming lounge: pick a station and a 30-minute slot, verify a one-time code, get a confirmation. React web, a Node/TypeScript API, MongoDB, and Redis.</p>
+            <div class="tag-row">
+              <span class="tag">TypeScript</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Redis</span>
+            </div>
+            <div class="project-links">
+              <a class="ext" href="https://playstop.pages.dev" target="_blank" rel="noopener noreferrer">Live</a>
+              <a class="ext" href="https://github.com/shubhampaithankar/PlayStop" target="_blank" rel="noopener noreferrer">Repo</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <h3><a class="title-link" href="https://github.com/shubhampaithankar/pth-react-app" target="_blank" rel="noopener noreferrer">Pokémon Trainer Hub</a></h3>
+            <p>Realtime full-stack app. React 18 + Vite + TanStack Query frontend, an Express/Mongoose API with JWT auth, socket.io live updates on both ends, and PokéAPI integration.</p>
+            <div class="tag-row">
+              <span class="tag">React</span>
+              <span class="tag">Express</span>
+              <span class="tag">socket.io</span>
+            </div>
+            <div class="project-links">
+              <a class="ext" href="https://github.com/shubhampaithankar/pth-react-app" target="_blank" rel="noopener noreferrer">Frontend</a>
+              <a class="ext" href="https://github.com/shubhampaithankar/pth-node-api" target="_blank" rel="noopener noreferrer">API</a>
+            </div>
+          </li>
+          <li class="project-card">
             <h3><a class="title-link" href="https://github.com/shubhampaithankar/ampersand-discord-bot" target="_blank" rel="noopener noreferrer">Ampersand Discord Bot</a></h3>
             <p>A Discord music bot on Bun and discord.js v14, streaming audio through a Lavalink pipeline with a plugin auto-discovery loader. MongoDB + Valkey cache, Dockerized, 99.9% uptime.</p>
             <div class="tag-row">
@@ -181,7 +250,7 @@
               <span class="tag">Docker</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/shubhampaithankar/ampersand-discord-bot" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+              <a class="ext" href="https://github.com/shubhampaithankar/ampersand-discord-bot" target="_blank" rel="noopener noreferrer">Repo</a>
             </div>
           </li>
           <li class="project-card">
@@ -193,19 +262,7 @@
               <span class="tag">CI</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/shubhampaithankar/auto-wellfound-python" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
-            </div>
-          </li>
-          <li class="project-card">
-            <h3><a class="title-link" href="https://github.com/shubhampaithankar/pathbin" target="_blank" rel="noopener noreferrer">pathbin</a></h3>
-            <p>Idempotent dev-machine bootstrap from a single manifest, provisioning Windows and Linux/WSL alike, with custom handlers for tools package managers don't cover well.</p>
-            <div class="tag-row">
-              <span class="tag">PowerShell</span>
-              <span class="tag">Windows</span>
-              <span class="tag">Linux</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/shubhampaithankar/pathbin" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+              <a class="ext" href="https://github.com/shubhampaithankar/auto-wellfound-python" target="_blank" rel="noopener noreferrer">Repo</a>
             </div>
           </li>
         </ul>
@@ -236,31 +293,72 @@
             <dd>
               <span class="tag">React</span>
               <span class="tag">Next</span>
+              <span class="tag">Vite</span>
               <span class="tag">Tailwind</span>
+              <span class="tag">shadcn</span>
+              <span class="tag">TanStack</span>
+              <span class="tag">Zustand</span>
+              <span class="tag">React Hook Form</span>
             </dd>
           </div>
           <div class="stack-row">
             <dt>Backend</dt>
             <dd>
+              <span class="tag">Node</span>
+              <span class="tag">Bun</span>
               <span class="tag">Express</span>
+              <span class="tag">Hono</span>
+              <span class="tag">Nest</span>
+              <span class="tag">Spring</span>
+              <span class="tag">REST</span>
+              <span class="tag">socket.io</span>
             </dd>
           </div>
           <div class="stack-row">
-            <dt>Data-Ops</dt>
+            <dt>Databases</dt>
             <dd>
               <span class="tag">MongoDB</span>
+              <span class="tag">Mongoose</span>
+              <span class="tag">MySQL</span>
               <span class="tag">Redis</span>
-              <span class="tag">Bun</span>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Auth &amp; Validation</dt>
+            <dd>
+              <span class="tag">JWT</span>
+              <span class="tag">OAuth</span>
+              <span class="tag">Zod</span>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>DevOps</dt>
+            <dd>
               <span class="tag">Docker</span>
+              <span class="tag">Docker Compose</span>
               <span class="tag">GitHub Actions</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Nginx</span>
             </dd>
           </div>
           <div class="stack-row">
             <dt>Cloud</dt>
             <dd>
               <span class="tag">AWS</span>
+              <span class="tag">Cloudflare</span>
               <span class="tag">Netlify</span>
               <span class="tag">Render</span>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Testing &amp; Tooling</dt>
+            <dd>
+              <span class="tag">Playwright</span>
+              <span class="tag">pnpm</span>
+              <span class="tag">ESLint</span>
+              <span class="tag">Prettier</span>
+              <span class="tag">Biome</span>
+              <span class="tag">Oxlint</span>
             </dd>
           </div>
           <div class="stack-row">
@@ -269,7 +367,15 @@
               <span class="tag">Claude Code</span>
               <span class="tag">Cursor</span>
               <span class="tag">MCP</span>
-              <span class="tag">Agentic workflows</span>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Learning</dt>
+            <dd>
+              <span class="tag">Raspberry Pi</span>
+              <span class="tag">Rust</span>
+              <span class="tag">C++</span>
+              <span class="tag">Shell</span>
             </dd>
           </div>
         </dl>
@@ -282,13 +388,14 @@
 <footer class="site-footer screen" id="contact" aria-labelledby="contact-heading">
   <div class="container screen-head">
     <span class="eyebrow">05 — Contact</span>
-    <h2 id="contact-heading" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Contact</h2>
+    <h2 id="contact-heading" tabindex="-1">Say hi</h2>
   </div>
   <div class="screen-body" role="region" aria-label="Contact" tabindex="0">
     <div class="container">
       <div class="footer-email-row">
         <a class="footer-email" href="mailto:shubhampaithankar65@gmail.com">shubhampaithankar65@gmail.com</a>
-        <button class="copy-email" type="button" aria-live="polite" data-copy="shubhampaithankar65@gmail.com">Copy<span class="visually-hidden"> email address</span></button>
+        <button class="copy-email" type="button" data-copy="shubhampaithankar65@gmail.com">Copy<span class="visually-hidden"> email address</span></button>
+        <span class="visually-hidden" role="status" id="copy-status"></span>
       </div>
       <div class="footer-links">
         <a class="link-inline ext" href="https://github.com/shubhampaithankar" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -298,7 +405,7 @@
       <p class="footer-off-hours">Off hours: homelab (Raspberry Pi, mini PCs, servers, VPSes), <a class="link-inline ext" href="https://open.spotify.com/artist/0W0ppqkx112oplGcz4Ab1d" target="_blank" rel="noopener noreferrer">making music</a>, cars and bikes, games, movies and anime, reading, fitness.</p>
       <div class="footer-bottom">
         <span>&copy; 2026</span>
-        <span class="credits" id="credits" hidden>CREDITS <span id="credits-value">00000</span></span>
+        <span class="credits" id="credits">CREDITS <span id="credits-value">00000</span></span>
         <a href="https://github.com/shubhampaithankar/shubhampaithankar.github.io" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
       </div>
     </div>
@@ -306,7 +413,6 @@
   <span class="more-cursor blink" aria-hidden="true">&#9660;</span>
 </footer>
 
-<script src="assets/htmx.min.js"></script>
 <script>
   (function () {
     var root = document.documentElement;
@@ -336,6 +442,7 @@
   // Copy-to-clipboard for the footer email. Falls back silently if the API is unavailable.
   (function () {
     var copyButton = document.querySelector(".copy-email");
+    var copyStatus = document.getElementById("copy-status");
     if (!copyButton) return;
     if (!navigator.clipboard) {
       copyButton.hidden = true;
@@ -345,9 +452,11 @@
       navigator.clipboard.writeText(copyButton.dataset.copy).then(function () {
         copyButton.classList.add("is-copied");
         copyButton.firstChild.nodeValue = "Copied";
+        copyStatus.textContent = "Copied email";
         setTimeout(function () {
           copyButton.classList.remove("is-copied");
           copyButton.firstChild.nodeValue = "Copy";
+          copyStatus.textContent = "";
         }, 1600);
       });
     });
@@ -355,7 +464,7 @@
 
   // Visitor counter: fires once per page load against the Cloudflare Worker
   // in worker/. Never renders a fabricated or zero count; any failure (or the
-  // placeholder URL still being unset) leaves the element hidden.
+  // placeholder URL still being unset) leaves the reserved slot invisible.
   (function () {
     var COUNTER_ENDPOINT = "https://REPLACE-ME.workers.dev/hit";
     if (COUNTER_ENDPOINT.indexOf("REPLACE-ME") !== -1) return;
@@ -372,24 +481,26 @@
         var total = data && data.total;
         if (typeof total !== "number" || !isFinite(total) || total < 0) throw new Error("bad payload");
         valueEl.textContent = String(Math.floor(total)).padStart(5, "0");
-        credits.hidden = false;
+        credits.style.visibility = "visible";
       })
       .catch(function () {});
   })();
 
   // Background music: opt-in toggle, low volume, remembered preference.
-  // The button stays hidden unless assets/bgm.mp3 actually exists, so the
-  // site works unchanged until a file is dropped in.
+  // The button stays hidden until BGM_SRC is set, so the site makes no
+  // request for audio that does not exist yet.
   (function () {
+    // ponytail: set BGM_SRC to assets/bgm.mp3 once the file is shipped
+    var BGM_SRC = "";
     var toggle = document.getElementById("music-toggle");
-    if (!toggle) return;
+    if (!toggle || !BGM_SRC) return;
     var audio = null;
     var stored = null;
     try { stored = localStorage.getItem("bgm"); } catch (e) {}
 
     function ensureAudio() {
       if (!audio) {
-        audio = new Audio("assets/bgm.mp3");
+        audio = new Audio(BGM_SRC);
         audio.loop = true;
         audio.volume = 0.25;
       }
@@ -399,9 +510,8 @@
       toggle.setAttribute("aria-pressed", String(on));
     }
 
-    // Only show the control if the file is really there.
-    fetch("assets/bgm.mp3", { method: "HEAD" }).then(function (res) {
-      if (!res.ok) return;
+    // Reveal the control only once a source is configured.
+    (function () {
       toggle.hidden = false;
       // A remembered ON is a preference, not autoplay: the icon shows the
       // pressed state and playback starts on the first interaction anywhere.
@@ -421,7 +531,7 @@
         document.addEventListener("pointerdown", startOnce);
         document.addEventListener("keydown", startOnce);
       }
-    }).catch(function () {});
+    })();
 
     toggle.addEventListener("click", function () {
       var on = toggle.getAttribute("aria-pressed") !== "true";
@@ -487,7 +597,7 @@
     });
     window.addEventListener("hashchange", function () { activate(currentId(), true); });
     window.addEventListener("resize", function () { updateMore(currentId()); });
-    document.body.addEventListener("htmx:afterSettle", function () { updateMore(currentId()); });
+    document.addEventListener("toggle", function () { updateMore(currentId()); }, true);
 
     activate(currentId());
   })();
