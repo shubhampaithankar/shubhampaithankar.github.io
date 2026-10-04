@@ -41,6 +41,8 @@
       <a href="#projects"><svg class="nav-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 3h12v4H2zM2 7h2v6H2zM12 7h2v6h-2zM2 11h12v2H2zM7 7h2v3H7z"/></svg><span class="nav-label">Projects</span></a>
       <a href="#stack"><svg class="nav-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 2h10v2H3zM3 12h10v2H3zM3 2h2v12H3zM11 2h2v12h-2zM6 6h4v4H6z"/></svg><span class="nav-label">Stack</span></a>
       <a href="#contact"><svg class="nav-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 3h16v2H0zM0 11h16v2H0zM0 5h2v6H0zM14 5h2v6h-2zM4 6h8v2H4zM7 9h2v2H7z"/></svg><span class="nav-label">Contact</span></a>
+      <!-- Sites tab — enable together with the #sites section (search "SITES / CLIENT WORK"). Reusing the projects glyph; swap if you want a distinct icon. -->
+      <!-- <a href="#sites"><svg class="nav-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 3h12v4H2zM2 7h2v6H2zM12 7h2v6h-2zM2 11h12v2H2zM7 7h2v3H7z"/></svg><span class="nav-label">Sites</span></a> -->
     </nav>
     <div class="nav-actions">
       <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Background music" hidden>
@@ -60,7 +62,7 @@
     <div class="container">
       <span class="eyebrow">01 — Full-Stack Engineer &middot; Nagpur/Pune, IN</span>
       <h1 id="hero-heading" tabindex="-1">Shubham<br />Paithankar</h1>
-      <p class="lead">Full-stack engineer leading Guestara's guest platform end to end, backend to UI. Ships production code with agentic tooling (Claude Code, MCP).</p>
+      <p class="lead">Full-stack engineer leading Guestara's guest platform end to end, backend to UI. Likes to tinker, simplify, and automate, and ships to production fast.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
@@ -93,9 +95,10 @@
                   <ul>
                     <li>Led end-to-end revamp of the guest check-in module with upsell and integrated payment flows, lifting upsell conversion 35% and tripling check-in completion; added UIDAI and OCR identity verification, cutting verification time 60%.</li>
                     <li>Re-engineered the automated guest-messaging (journey) module from the ground up, eliminating missed and duplicate sends and making scheduled guest campaigns reliable at scale.</li>
-                    <li>Unified Facebook, Instagram, and LINE messaging into a single inbox, cutting average guest response time 50%.</li>
+                    <li>Integrated the Meta (Facebook/Instagram) and LINE messaging APIs into a unified guest inbox, cutting average response time 50%.</li>
                     <li>Drove agentic AI development adoption with Claude Code: authored team code conventions and AI-workflow practices, and built an internal MCP server used by the team, improving shipping velocity 40% and cutting repetitive manual coding effort 80%.</li>
-                    <li>Refactored API and database access paths and fixed long-standing UI defects, cutting user-reported issues 70%; owned issue escalation across the platform, closing the gap on missed guest tickets.</li>
+                    <li>Introduced event escalation routing 100% of guest events to staff and missed staff actions to owners, cutting dropped tickets.</li>
+                    <li>Refactored API and database access paths and fixed long-standing UI defects, cutting user-reported issues 70%.</li>
                   </ul>
                 </details>
               </div>
@@ -103,7 +106,7 @@
                 <ul>
                   <li>Stack: React, Next, Node, MongoDB</li>
                   <li>UIDAI + OCR identity checks</li>
-                  <li>Unified FB/IG/LINE inbox</li>
+                  <li>Meta + LINE API integration</li>
                 </ul>
               </aside>
             </li>
@@ -120,7 +123,10 @@
                   <ul>
                     <li>Real-time leaderboards, performance analytics, and social features in React + Node for a 5,000+ gamer esports community.</li>
                     <li>GitHub Actions deploy pipeline to a Linux VPS on Apache — 50% faster to production.</li>
-                    <li>Client work across six public repos (2022–23): beatz-discord-client, krayo-filesystem, it-studio, threewaystudio, hanabi, kanban-board.</li>
+                    <li>Built and shipped responsive landing and marketing sites for freelance clients, handing off clean, maintainable code.</li>
+                    <!-- ponytail: resume trims this to one line ("...for freelance clients"); site keeps the fuller version -->
+
+                    <li>Public repos (2022–23): beatz-discord-client, krayo-filesystem, it-studio, threewaystudio, hanabi, kanban-board.</li>
                   </ul>
                 </details>
               </div>
@@ -270,6 +276,48 @@
     </div>
     <span class="more-cursor blink" aria-hidden="true">&#9660;</span>
   </section>
+
+  <!-- ========================================================================
+       SITES / CLIENT WORK — preview gallery for deployed sites that do NOT
+       belong in Projects (freelance/client builds, small experiments).
+       To enable: uncomment this <section> AND the "Sites" nav link in the
+       header, then (a) renumber the eyebrows (Sites becomes 06, Contact 06->07),
+       (b) replace every https://REPLACE-ME with the real live URL (or drop the
+       Live link and keep Repo), (c) add/remove cards as needed.
+       Seeded with real freelance repos as placeholders.
+       ponytail: static list; move to a data-driven render only past ~8 entries.
+  ======================================================================== -->
+  <!--
+  <section class="screen" id="sites" aria-labelledby="sites-heading">
+    <div class="container screen-head">
+      <span class="eyebrow">06 — Sites</span>
+      <h2 id="sites-heading" tabindex="-1">Sites</h2>
+    </div>
+    <div class="screen-body" role="region" aria-label="Sites" tabindex="0">
+      <div class="container">
+        <ul class="project-grid">
+          <li class="project-card">
+            <h3><a class="title-link ext" href="https://REPLACE-ME" target="_blank" rel="noopener noreferrer">Client Landing Site — REPLACE-ME</a></h3>
+            <p>What it is, who it was for, one line. Real client landing/marketing site only.</p>
+            <div class="tag-row"><span class="tag">React</span></div>
+            <div class="project-links">
+              <a class="ext" href="https://REPLACE-ME" target="_blank" rel="noopener noreferrer">Live</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <h3><a class="title-link ext" href="https://REPLACE-ME" target="_blank" rel="noopener noreferrer">Client Landing Site — REPLACE-ME</a></h3>
+            <p>What it is, who it was for, one line.</p>
+            <div class="tag-row"><span class="tag">React</span></div>
+            <div class="project-links">
+              <a class="ext" href="https://REPLACE-ME" target="_blank" rel="noopener noreferrer">Live</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <span class="more-cursor blink" aria-hidden="true">&#9660;</span>
+  </section>
+  -->
 
   <section class="screen" id="stack" aria-labelledby="stack-heading">
     <div class="container screen-head">

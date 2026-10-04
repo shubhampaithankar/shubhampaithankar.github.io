@@ -55,6 +55,7 @@
   --accent-wash: #f4dfd2;
   --ok: #2f6b3a;
   --ok-wash: #e3f1e1;
+  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAQUlEQVR42u3asQ0AIBACwF/aMd2G/u2tNVrcjUBDSKgC+FDP0VIA4KEkqggAALBlAAAAANg4NgEAAAC3eH4AcMYCnHMSEtQjXd4AAAAASUVORK5CYII=");
   --starfield-display: none;
@@ -111,7 +112,8 @@
     --accent-2: #8fd8e0;
     --accent-wash: #2a2440;
   --ok: #a7f070;
-  --ok-wash: #22361f;
+  --ok-wash: #1c3d2a;
+  --current-edge: var(--frame);
     --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
     --starfield-display: block;
   }
@@ -130,7 +132,8 @@
   --accent-2: #8fd8e0;
   --accent-wash: #2a2440;
   --ok: #a7f070;
-  --ok-wash: #22361f;
+  --ok-wash: #1c3d2a;
+  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
   --starfield-display: block;
 }
@@ -149,6 +152,7 @@
   --accent-wash: #f4dfd2;
   --ok: #2f6b3a;
   --ok-wash: #e3f1e1;
+  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-display: none;
 }
@@ -785,9 +789,9 @@ h3 {
   background: var(--ok-wash);
   box-shadow:
     -4px 0 0 0 var(--ok),
-    4px 0 0 0 var(--frame),
-    0 -4px 0 0 var(--frame),
-    0 4px 0 0 var(--frame);
+    4px 0 0 0 var(--current-edge),
+    0 -4px 0 0 var(--current-edge),
+    0 4px 0 0 var(--current-edge);
 }
 .role-head {
   display: flex;
