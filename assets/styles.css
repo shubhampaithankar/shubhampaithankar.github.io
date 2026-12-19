@@ -55,10 +55,13 @@
   --accent-wash: #f4dfd2;
   --ok: #2f6b3a;
   --ok-wash: #e3f1e1;
-  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAQUlEQVR42u3asQ0AIBACwF/aMd2G/u2tNVrcjUBDSKgC+FDP0VIA4KEkqggAALBlAAAAANg4NgEAAAC3eH4AcMYCnHMSEtQjXd4AAAAASUVORK5CYII=");
   --starfield-display: none;
+  --cloud-display: block;
+  --cloud-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAAQCAYAAABA4nAoAAAAoUlEQVR42u3YoQ7CMBAG4DZpEAsahdz7PxGKoBAogsAwSwiEIzVc931yq2hyd+2f1vKj++38eP22mXa1QEK1p/HfMQwMNQDRxjcIZEwI7duC42VSVboSwvO/fxuG8GYOp2voJpj3Wye/xk+TEFp04doa+1NhRbuxEoJidpxmhiF/QlDAjmvcUJT1PINqfoMwolZkWF3gBiCaYT0WAAAAACkt2Bs9yUEn1y4AAAAASUVORK5CYII=");
+  /* Last row of --sky-tile: continues the horizon band below the 512px tile. */
+  --sky-base: #e9edf7;
 
   --font-display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
@@ -113,9 +116,10 @@
     --accent-wash: #2a2440;
   --ok: #a7f070;
   --ok-wash: #1c3d2a;
-  --current-edge: var(--frame);
     --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
     --starfield-display: block;
+    --cloud-display: none;
+    --sky-base: #2a2440;
   }
 }
 :root[data-theme="dark"] {
@@ -133,9 +137,10 @@
   --accent-wash: #2a2440;
   --ok: #a7f070;
   --ok-wash: #1c3d2a;
-  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
   --starfield-display: block;
+  --cloud-display: none;
+  --sky-base: #2a2440;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -152,30 +157,20 @@
   --accent-wash: #f4dfd2;
   --ok: #2f6b3a;
   --ok-wash: #e3f1e1;
-  --current-edge: var(--frame);
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-display: none;
+  --cloud-display: block;
+  --sky-base: #e9edf7;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
-  }
-  .blink {
-    animation: none;
-    opacity: 1;
-  }
-  .hero h1,
-  .hero .lead,
-  .hero .cta-row {
-    animation: none;
-    opacity: 1;
-  }
-  .cta-row::before {
-    animation: none;
-    opacity: 1;
-  }
+/* ---- Pixel glyph masks ----
+   Decorative arrows drawn as whole pixels (crispEdges rects) instead of font
+   glyphs. Painted via mask-image + background-color: currentColor, so blink
+   and theme colors apply unchanged. Size each mask at an integer pixel scale. */
+:root {
+  --px-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v5H0zM1 1h1v3H1zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  --px-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h5v1H0zM1 1h3v1H1zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  --px-arrow-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1H2zM3 1h2v1H3zM2 2h1v1H2zM4 2h1v1H4zM1 3h1v1H1zM0 4h1v1H0z'/%3E%3C/svg%3E");
 }
 
 /* ---- Reset ---- */
@@ -275,6 +270,19 @@ html.screens .screen-body {
   min-height: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--ink-muted) transparent;
+  /* Reserve the track on both sides so the gutters stay symmetric. */
+  scrollbar-gutter: stable both-edges;
+}
+/* Below the 680px container cap the container fills the screen, so the body's
+   gutter insets its content while the head sits flush. The head never scrolls,
+   but overflow: hidden still reserves the same gutter, so both share one left
+   edge. Above the cap both containers are centered and already agree. */
+@media (max-width: 699px) {
+  html.screens .screen-head {
+    overflow: hidden;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable both-edges;
+  }
 }
 /* Pre-JS-paint initial screen: the head bootstrap stamps data-screen on
    <html> from location.hash before body exists, so this is the only way to
@@ -323,15 +331,40 @@ html:not(.screens) main .screen + .screen {
 
 /* MORE cursor: shown by JS only while the active .screen-body can still
    scroll further down. Pinned to the screen frame, not the scroll region,
-   so it never scrolls away with the content. */
+   so it never scrolls away with the content. The screen reserves a strip
+   below the scroll region for it, so it never sits over content. */
+html.screens .screen:not(.hero) {
+  padding-bottom: calc(var(--sp-6) + var(--sp-1));
+}
 .more-cursor {
   display: none;
   position: absolute;
   left: 50%;
-  bottom: var(--sp-3);
+  bottom: var(--sp-1);
   transform: translateX(-50%);
-  font-size: 20px;
+  padding: 6px var(--sp-2);
   pointer-events: none;
+  /* Plate keeps the glyph readable over scrolling text. */
+  color: var(--ink-primary);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 2px var(--frame);
+}
+.more-cursor::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 12px;
+  background-color: currentColor;
+  mask: var(--px-arrow-down) 0 0 / 20px 12px no-repeat;
+}
+.more-cursor.blink {
+  animation: px-cursor-glyph 1s step-end infinite;
+}
+@keyframes px-cursor-glyph {
+  50%,
+  100% {
+    color: var(--accent);
+  }
 }
 html.screens .screen.has-more .more-cursor {
   display: block;
@@ -380,16 +413,11 @@ summary:focus-visible,
     padding-inline: var(--sp-6);
   }
 }
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: var(--sp-3);
+/* Screen header and body share one column: grid items with margin-auto would
+   otherwise shrink-wrap to content and center. */
+html.screens .screen:not(.hero) > .container,
+html.screens .screen-body > .container {
+  width: 100%;
 }
 
 main section h2,
@@ -542,6 +570,9 @@ h3 {
 .theme-toggle .icon-moon {
   display: none;
 }
+.moon-cut {
+  fill: var(--surface-raised);
+}
 :root[data-theme="dark"] .theme-toggle .icon-sun {
   display: none;
 }
@@ -610,8 +641,16 @@ h3 {
   background-repeat: repeat-x;
   background-position: top;
   background-size: 32px 512px;
-  background-color: var(--surface-base);
+  background-color: var(--sky-base);
   image-rendering: pixelated;
+}
+/* 404 page has no screen grid, so the hero fills the viewport itself. */
+.page-404 .hero {
+  min-height: 100dvh;
+}
+/* No bottom tab bar on 404, so drop the no-JS fallback's reserved padding. */
+html:not(.screens) body.page-404 {
+  padding-bottom: 0;
 }
 .hero::before {
   content: "";
@@ -620,9 +659,26 @@ h3 {
   z-index: 0;
   display: var(--starfield-display);
   pointer-events: none;
-  background-image: var(--starfield-tile);
+  /* Second copy at a 3x scale and offset: the two periods (256px, 192px) only
+     realign every 768px, so no star column repeats inside a normal viewport. */
+  background-image: var(--starfield-tile), var(--starfield-tile);
   background-repeat: repeat;
-  background-size: 256px 256px;
+  background-size: 256px 256px, 192px 192px;
+  background-position: 0 0, 96px 160px;
+  image-rendering: pixelated;
+}
+/* Daytime pixel clouds: a 192x16 strip at x4, repeat-x in the top sky band. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: var(--cloud-display);
+  pointer-events: none;
+  background-image: var(--cloud-tile);
+  background-repeat: repeat-x;
+  background-position: 0 4px;
+  background-size: 768px 64px;
   image-rendering: pixelated;
 }
 /* Title-screen window: same frame as .panel, sky and stars show around it. */
@@ -651,11 +707,18 @@ h3 {
   max-width: 14ch;
   animation: px-boot-in var(--dur-step) steps(1, end) 200ms both;
 }
+.hero .hero-meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-data);
+  color: var(--ink-muted);
+  margin-top: var(--sp-3);
+  animation: px-boot-in var(--dur-step) steps(1, end) 200ms both;
+}
 .hero .lead {
   font-size: var(--t-lead);
   color: var(--ink-secondary);
   max-width: 56ch;
-  margin-top: var(--sp-5);
+  margin-top: var(--sp-4);
   animation: px-boot-in var(--dur-step) steps(1, end) 200ms both;
 }
 .cta-row {
@@ -667,10 +730,21 @@ h3 {
   animation: px-boot-in var(--dur-step) steps(1, end) 400ms both;
 }
 .cta-row::before {
-  content: "▶";
+  content: "";
+  width: 14px;
+  height: 15px;
+  background-color: currentColor;
+  mask: var(--px-arrow-right) 0 center / 9px 15px no-repeat;
   color: var(--accent-2);
   margin-right: var(--sp-2);
-  animation: px-blink 1s step-end infinite;
+  /* Dim by color, not opacity, so the cursor never leaves an empty indent. */
+  animation: px-cursor-dim 1s step-end infinite;
+}
+@keyframes px-cursor-dim {
+  50%,
+  100% {
+    color: var(--ink-muted);
+  }
 }
 @keyframes px-boot-in {
   from {
@@ -714,8 +788,12 @@ h3 {
     inset 2px 2px 0 0 rgb(0 0 0 / 0.35);
 }
 .ext::after {
-  content: "↗";
-  font-size: 0.75em;
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: currentColor;
+  mask: var(--px-arrow-ext) 0 0 / 10px 10px no-repeat;
   margin-left: 0.35em;
   color: var(--ink-muted);
   vertical-align: middle;
@@ -723,8 +801,8 @@ h3 {
 
 .availability {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-wrap: nowrap;
+  align-items: baseline;
   gap: var(--sp-3);
   margin-top: var(--sp-7);
   font-family: var(--font-mono);
@@ -736,6 +814,7 @@ h3 {
   height: 8px;
   background: var(--ok);
   flex: none;
+  align-self: center;
 }
 .availability .sep {
   color: var(--ink-muted);
@@ -789,13 +868,12 @@ h3 {
   background: var(--ok-wash);
   box-shadow:
     -4px 0 0 0 var(--ok),
-    4px 0 0 0 var(--current-edge),
-    0 -4px 0 0 var(--current-edge),
-    0 4px 0 0 var(--current-edge);
+    4px 0 0 0 var(--ok),
+    0 -4px 0 0 var(--ok),
+    0 4px 0 0 var(--ok);
 }
 .role-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--sp-3);
   margin-bottom: 0;
@@ -853,11 +931,15 @@ h3 {
   display: none;
 }
 .role-details summary::before {
-  content: "▶ ";
-  white-space: pre;
+  content: "";
+  width: 14px;
+  height: 10px;
+  background-color: currentColor;
+  mask: var(--px-arrow-right) 0 center / 6px 10px no-repeat;
 }
 .role-details[open] summary::before {
-  content: "▼ ";
+  mask-image: var(--px-arrow-down);
+  mask-size: 10px 6px;
 }
 .role-details summary:hover {
   border-bottom-color: var(--accent);
@@ -877,10 +959,8 @@ h3 {
   font-family: var(--font-mono);
   font-size: var(--t-data);
   color: var(--ink-muted);
-  border-left: 2px solid var(--ink-muted);
-  padding-left: var(--sp-3);
   max-width: none;
-  margin-top: 0;
+  margin-top: var(--sp-3);
 }
 .sidenote ul {
   display: flex;
@@ -945,10 +1025,22 @@ h3 {
 }
 
 /* ---- Stack ---- */
+/* Window frame matches .role-card; rows keep their dashed rules inside it. */
 .stack-list {
   display: flex;
   flex-direction: column;
   gap: 0;
+  position: relative;
+  background: var(--surface-raised);
+  margin: 4px;
+  padding: var(--sp-5);
+  box-shadow:
+    -4px 0 0 0 var(--frame),
+    4px 0 0 0 var(--frame),
+    0 -4px 0 0 var(--frame),
+    0 4px 0 0 var(--frame);
+  outline: 2px solid var(--frame);
+  outline-offset: -8px;
 }
 .stack-row {
   display: grid;
@@ -970,6 +1062,8 @@ h3 {
 .stack-row dd {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
   gap: var(--sp-2);
 }
 
@@ -977,6 +1071,10 @@ h3 {
 .site-footer {
   background: var(--surface-sunken);
   border-top: 4px solid var(--frame);
+}
+/* Screens mode: the site header's own border already sits above the screen. */
+html.screens #contact {
+  border-top: 0;
 }
 /* Plex Mono, not the display face: the email address set in Chakra Petch
    at this size blows the page out horizontally below ~640px. */
@@ -996,6 +1094,9 @@ h3 {
 @media (max-width: 479px) {
   .footer-email {
     font-size: 16px;
+    /* Only break mid-string when the panel is narrower than the address. */
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 .footer-email-row {
@@ -1032,6 +1133,20 @@ h3 {
     padding: 0 12px;
   }
 }
+/* Contact window: same frame as the role cards (email row, links, off-hours). */
+.contact-panel {
+  position: relative;
+  background: var(--surface-raised);
+  margin: 4px;
+  padding: var(--sp-5);
+  box-shadow:
+    -4px 0 0 0 var(--frame),
+    4px 0 0 0 var(--frame),
+    0 -4px 0 0 var(--frame),
+    0 4px 0 0 var(--frame);
+  outline: 2px solid var(--frame);
+  outline-offset: -8px;
+}
 .footer-links {
   margin-top: var(--sp-5);
   display: flex;
@@ -1061,6 +1176,7 @@ html.screens #contact .footer-bottom {
   padding-block: var(--sp-4);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
   font-family: var(--font-mono);
@@ -1087,27 +1203,131 @@ html.screens #contact .footer-bottom {
 /* ---- Mobile polish (<480px) ---- */
 @media (max-width: 479px) {
   .hero { padding-block: var(--sp-5); }
-  .hero .container { padding: var(--sp-4); max-width: calc(100vw - var(--sp-6)); }
+  /* 16px of sky plus the 4px frame on each side of the title window. */
+  .hero .container { padding: var(--sp-4); max-width: calc(100vw - var(--sp-6) - var(--sp-2)); }
   .hero .lead { font-size: var(--t-body); margin-top: var(--sp-4); }
   .availability { margin-top: var(--sp-5); }
   .container { padding-inline: var(--sp-3); }
-  .role-card, .project-card { padding: var(--sp-4); }
+  .role-card, .project-card, .stack-list, .contact-panel { padding: var(--sp-4); }
   .roles, .project-grid { gap: var(--sp-4); }
   .role-details summary { min-height: 44px; }
-  .project-links a, .footer-links a { padding-block: var(--sp-2); display: inline-block; }
-  html.screens .screen-body { scroll-padding-bottom: var(--sp-5); }
-  /* Mobile type scale: desktop tokens overflow small screens, shrink them. */
-  :root {
-    --t-hero: 28px;
-    --t-h2: 18px;
-    --t-h3: 16px;
-    --t-lead: 16px;
-    --t-body: 15px;
-    --t-small: 13px;
-    --t-data: 12px;
-    --t-label: 12px;
+  /* 44px tap targets for every standalone link and control. */
+  .project-card .title-link,
+  .project-links a,
+  .sidenote a,
+  .footer-links a,
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
-  .footer-email { font-size: 14px; }
+  /* Block, not flex: a flex container would split the <wbr> break point. */
+  .footer-email {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .theme-toggle { position: relative; }
+  .theme-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+  html.screens .screen-body {
+    scroll-padding-bottom: var(--sp-5);
+  }
   .stack-row { grid-template-columns: 1fr; gap: var(--sp-1); }
   .screen-head { padding-top: var(--sp-4); }
+  /* The 44px tap targets already add air, so the contact panel gaps shrink. */
+  .footer-links { margin-top: var(--sp-2); gap: var(--sp-3); }
+  .footer-off-hours { margin-top: var(--sp-3); }
+}
+
+/* Short phones (320x568, 360x640): the title window
+   tightens spacing, then the lead gives up 1px and some leading, so the hero
+   fits without an inner scroll. Measured at 320x568: scrollHeight equals
+   clientHeight. */
+@media (max-width: 479px) and (max-height: 640px) {
+  .hero { padding-block: var(--sp-3); }
+  .hero .container { padding: var(--sp-3); }
+  .hero .hero-meta { margin-top: var(--sp-2); }
+  .hero .lead { font-size: 15px; line-height: 1.5; }
+  .cta-row { margin-top: var(--sp-4); }
+  .availability { margin-top: var(--sp-3); }
+}
+
+/* ---- Print: every screen in one flowing black-on-white document ---- */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    background: none !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  html.screens,
+  html.screens body {
+    height: auto;
+    overflow: visible;
+    display: block;
+    background: #fff !important;
+  }
+  html.screens .screen,
+  html.screens[data-screen] .screen {
+    display: block !important;
+    overflow: visible;
+    padding-block: var(--sp-4);
+  }
+  html.screens .screen-body {
+    overflow: visible;
+  }
+  .site-nav,
+  .skip-link,
+  .more-cursor,
+  .cta-row,
+  .copy-email,
+  .credits,
+  .hero::before,
+  .hero::after {
+    display: none !important;
+  }
+  .role-card,
+  .project-card,
+  .stack-row {
+    break-inside: avoid;
+  }
+  @supports selector(::details-content) {
+    .role-details::details-content {
+      content-visibility: visible;
+    }
+    .role-details summary {
+      display: none;
+    }
+  }
+}
+
+/* ---- Reduced motion ----
+   Last in the file so these beat the same-specificity animation rules above.
+   Pseudo-elements are listed explicitly: * does not match them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+  .blink,
+  .more-cursor.blink,
+  .cta-row::before,
+  .hero h1,
+  .hero .hero-meta,
+  .hero .lead,
+  .hero .cta-row {
+    animation: none !important;
+    opacity: 1;
+  }
 }

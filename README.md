@@ -1,4 +1,7 @@
-# Public resume
+# shubhampaithankar.github.io
 
-Drop the general resume here (e.g. `resume.pdf`, or an `index.html` for the Pages site).
-Anything in this folder gets synced to `shubhampaithankar/shubhampaithankar.github.io` on push to `main`.
+Personal portfolio for Shubham Paithankar, a full-stack engineer: https://shubhampaithankar.github.io/
+
+Plain HTML, CSS, and a little vanilla JS. No framework, no build step.
+
+This repo is a published mirror. The site is pushed here from its source repo on every change, so edits made directly here will be overwritten.
