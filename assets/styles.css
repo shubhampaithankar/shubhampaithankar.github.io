@@ -43,7 +43,6 @@
   color-scheme: light dark;
 
   --surface-base: #ede6d5;
-  --px-checker: #e5ddc6;
   --surface-raised: #faf6ea;
   --surface-sunken: #dfd5bc;
   --frame: #26201a;
@@ -57,8 +56,13 @@
   --ok-wash: #e3f1e1;
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAQUlEQVR42u3asQ0AIBACwF/aMd2G/u2tNVrcjUBDSKgC+FDP0VIA4KEkqggAALBlAAAAANg4NgEAAAC3eH4AcMYCnHMSEtQjXd4AAAAASUVORK5CYII=");
+  /* Sparse single-pixel star tiles (3 stars each) for the twinkle layers. */
+  --twinkle-tile-a: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAACVBMVEUAAAD09PT/zXVZc93/AAAAA3RSTlMA//9EUNYhAAAAJ0lEQVR42u3UMQEAAAjDsIF/0WjgXiKhRxMAoNFIAPgbAAD8rQStDjr+AAVNVL1wAAAAAElFTkSuQmCC");
+  --twinkle-tile-b: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAACVBMVEUAAAD09PT/zXVZc93/AAAAA3RSTlMA//9EUNYhAAAAKklEQVR42u3VQREAAAjDsIF/0dgALpHQTxOAO1oCAAAAYJWSAAD8HADeG3nkAAVyAgRmAAAAAElFTkSuQmCC");
+  --twinkle-tile-c: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAMAAADxPgR5AAAACVBMVEUAAAD09PT/zXVZc93/AAAAA3RSTlMA//9EUNYhAAAALklEQVR42u3WMQ0AAAgEsQf/olHASMLQSrjpEgAAAAAAAL4qCQAA7rQFBAAAYDdzIwAFEeFjwQAAAABJRU5ErkJggg==");
   --starfield-display: none;
   --cloud-display: block;
+  --celestial-sprite: var(--sprite-sun);
   --cloud-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAAQCAYAAABA4nAoAAAAoUlEQVR42u3YoQ7CMBAG4DZpEAsahdz7PxGKoBAogsAwSwiEIzVc931yq2hyd+2f1vKj++38eP22mXa1QEK1p/HfMQwMNQDRxjcIZEwI7duC42VSVboSwvO/fxuG8GYOp2voJpj3Wye/xk+TEFp04doa+1NhRbuxEoJidpxmhiF/QlDAjmvcUJT1PINqfoMwolZkWF3gBiCaYT0WAAAAACkt2Bs9yUEn1y4AAAAASUVORK5CYII=");
   /* Last row of --sky-tile: continues the horizon band below the 512px tile. */
   --sky-base: #e9edf7;
@@ -104,7 +108,6 @@
   :root {
     color-scheme: dark;
     --surface-base: #17131f;
-    --px-checker: #211c2e;
     --surface-raised: #272141;
     --surface-sunken: #17131f;
     --frame: #cfc9dd;
@@ -119,13 +122,13 @@
     --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
     --starfield-display: block;
     --cloud-display: none;
+    --celestial-sprite: var(--sprite-moon);
     --sky-base: #2a2440;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface-base: #17131f;
-  --px-checker: #211c2e;
   --surface-raised: #272141;
   --surface-sunken: #17131f;
   --frame: #cfc9dd;
@@ -140,12 +143,12 @@
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
   --starfield-display: block;
   --cloud-display: none;
+  --celestial-sprite: var(--sprite-moon);
   --sky-base: #2a2440;
 }
 :root[data-theme="light"] {
   color-scheme: light;
   --surface-base: #ede6d5;
-  --px-checker: #e5ddc6;
   --surface-raised: #faf6ea;
   --surface-sunken: #dfd5bc;
   --frame: #26201a;
@@ -160,6 +163,7 @@
   --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
   --starfield-display: none;
   --cloud-display: block;
+  --celestial-sprite: var(--sprite-sun);
   --sky-base: #e9edf7;
 }
 
@@ -170,6 +174,9 @@
 :root {
   --px-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v5H0zM1 1h1v3H1zM2 2h1v1H2z'/%3E%3C/svg%3E");
   --px-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h5v1H0zM1 1h3v1H1zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  /* 16x16 sun and moon sprites (156 and 149 bytes), drawn at an integer scale. */
+  --sprite-sun: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAACVBMVEUAAADvfVf/zXXTSkuvAAAAA3RSTlMA//9EUNYhAAAAP0lEQVR42mNggABGRgZUgCyAYENZIIqREULCpZiAAFkTExOKCJQPFQHqQxJgZMQUwNCCzVB0azEchuF0Ar4FAFYQAKHE2qDRAAAAAElFTkSuQmCC");
+  --sprite-moon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAACVBMVEUAAADm4tyjm72Bs/wYAAAAA3RSTlMA//9EUNYhAAAAOElEQVR42o2NyQkAMAzDEu0/dEOP4PpRqp+EwRGfZGGqaRldUjiB7dgCC2hg+rWgQ7ivH/XC9MkASlMAleIO95oAAAAASUVORK5CYII=");
   --px-arrow-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1H2zM3 1h2v1H3zM2 2h1v1H2zM4 2h1v1H4zM1 3h1v1H1zM0 4h1v1H0z'/%3E%3C/svg%3E");
 }
 
@@ -184,9 +191,8 @@ html {
 }
 body {
   margin: 0;
-  background:
-    repeating-conic-gradient(var(--px-checker) 0% 25%, transparent 0% 50%) 0 0 / 8px 8px,
-    var(--surface-base);
+  /* Canvas fallback under the fixed .sky layer. */
+  background: var(--sky-base);
   color: var(--ink-primary);
   font-family: var(--font-mono);
   font-size: var(--t-body);
@@ -628,21 +634,178 @@ h3 {
   border-color: var(--accent);
 }
 
-/* ---- Hero (title screen) ---- */
-.hero {
-  position: relative;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding-block: var(--sp-7);
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
+/* ---- Sky: one fixed world behind every screen ----
+   z-index -1 paints above the canvas (the body background propagates there as
+   the --sky-base fallback) and below all page content, so no other element
+   needs a stacking tweak. Everything here animates by transform or
+   background-position, in steps(), so it moves in pixel jumps. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
   background-image: var(--sky-tile);
   background-repeat: repeat-x;
   background-position: top;
   background-size: 32px 512px;
   background-color: var(--sky-base);
   image-rendering: pixelated;
+}
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: var(--starfield-display);
+  /* Second copy at a 3x scale and offset: the two periods (256px, 192px) only
+     realign every 768px, so no star column repeats inside a normal viewport. */
+  background-image: var(--starfield-tile), var(--starfield-tile);
+  background-repeat: repeat;
+  background-size: 256px 256px, 192px 192px;
+  background-position: 0 0, 96px 160px;
+  image-rendering: pixelated;
+}
+/* Daytime pixel clouds: a 192x16 strip at x4 in the top sky band, below the
+   nav. One 768px tile period per 900s in 4px jumps, so the loop is seamless
+   and the drift barely reads as movement. */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 72px 0 auto;
+  height: 64px;
+  display: var(--cloud-display);
+  background-image: var(--cloud-tile);
+  background-repeat: repeat-x;
+  background-size: 768px 64px;
+  image-rendering: pixelated;
+  animation: px-cloud-drift 900s steps(192) infinite;
+}
+@keyframes px-cloud-drift {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -768px;
+  }
+}
+/* Twinkle: three sparse star layers over the static starfield, night only.
+   Opacity-only, hard steps; co-prime durations and negative delays keep the
+   combined blinking from ever syncing up. Tiles are x4 (80, 96, 112 px source). */
+.twinkle {
+  position: absolute;
+  inset: 0;
+  display: var(--starfield-display);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  animation: px-twinkle 3.7s steps(1, end) -1.3s infinite;
+}
+.twinkle-a {
+  background-image: var(--twinkle-tile-a);
+  background-size: 320px 320px;
+}
+.twinkle-b {
+  background-image: var(--twinkle-tile-b);
+  background-size: 384px 384px;
+  animation-duration: 5.3s;
+  animation-delay: -4.1s;
+}
+.twinkle-c {
+  background-image: var(--twinkle-tile-c);
+  background-size: 448px 448px;
+  animation-duration: 7.9s;
+  animation-delay: -2.6s;
+}
+@keyframes px-twinkle {
+  0% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.25;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+/* Sun (day) or moon (night): .celestial crosses left to right, .celestial-body
+   rides a parabola on top, so the path is an arc. Both steps() timings tick
+   every 120s/352 (about 4px at 1280 wide). The same negative delay keeps the
+   two in phase and starts the first paint 40% of the way across, near the apex (above the
+   phone-width title window); 768px and up overrides it below. */
+.celestial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* above the twinkle layers, which come later in the DOM */
+  animation: px-celestial-cross 120s steps(352) -48s infinite;
+}
+.celestial-body {
+  --arc-high: 120px; /* sprite top at the apex: clears the screen heading row */
+  --arc-low: 66vh;
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: var(--celestial-sprite) 0 0 / 48px 48px no-repeat;
+  image-rendering: pixelated;
+  animation: px-celestial-arc 120s steps(44) -48s infinite;
+}
+@media (min-width: 480px) {
+  .celestial-body {
+    width: 64px;
+    height: 64px;
+    background-size: 64px 64px;
+  }
+}
+@media (min-width: 768px) {
+  .celestial-body {
+    --arc-high: 148px;
+  }
+  /* The title window is tall here, so start at the left of it, not the apex. */
+  .celestial,
+  .celestial-body {
+    animation-delay: -25s;
+  }
+}
+@keyframes px-celestial-cross {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+/* y = low - (low - high) * 4p(1-p), sampled every 1/8 of the pass; the
+   per-interval steps() above turns each segment into pixel jumps. */
+@keyframes px-celestial-arc {
+  0%,
+  100% {
+    transform: translateY(var(--arc-low));
+  }
+  12.5%,
+  87.5% {
+    transform: translateY(calc(var(--arc-high) + (var(--arc-low) - var(--arc-high)) * 0.5625));
+  }
+  25%,
+  75% {
+    transform: translateY(calc(var(--arc-high) + (var(--arc-low) - var(--arc-high)) * 0.25));
+  }
+  37.5%,
+  62.5% {
+    transform: translateY(calc(var(--arc-high) + (var(--arc-low) - var(--arc-high)) * 0.0625));
+  }
+  50% {
+    transform: translateY(var(--arc-high));
+  }
+}
+
+/* ---- Hero (title screen) ---- */
+.hero {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block: var(--sp-7);
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
 }
 /* 404 page has no screen grid, so the hero fills the viewport itself. */
 .page-404 .hero {
@@ -652,39 +815,8 @@ h3 {
 html:not(.screens) body.page-404 {
   padding-bottom: 0;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: var(--starfield-display);
-  pointer-events: none;
-  /* Second copy at a 3x scale and offset: the two periods (256px, 192px) only
-     realign every 768px, so no star column repeats inside a normal viewport. */
-  background-image: var(--starfield-tile), var(--starfield-tile);
-  background-repeat: repeat;
-  background-size: 256px 256px, 192px 192px;
-  background-position: 0 0, 96px 160px;
-  image-rendering: pixelated;
-}
-/* Daytime pixel clouds: a 192x16 strip at x4, repeat-x in the top sky band. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: var(--cloud-display);
-  pointer-events: none;
-  background-image: var(--cloud-tile);
-  background-repeat: repeat-x;
-  background-position: 0 4px;
-  background-size: 768px 64px;
-  image-rendering: pixelated;
-}
 /* Title-screen window: same frame as .panel, sky and stars show around it. */
 .hero .container {
-  position: relative;
-  z-index: 1;
   width: fit-content;
   max-width: min(92vw, 640px);
   margin: 4px auto;
@@ -1069,7 +1201,6 @@ html:not(.screens) body.page-404 {
 
 /* ---- Footer / contact screen ---- */
 .site-footer {
-  background: var(--surface-sunken);
   border-top: 4px solid var(--frame);
 }
 /* Screens mode: the site header's own border already sits above the screen. */
@@ -1291,8 +1422,7 @@ html.screens #contact .footer-bottom {
   .cta-row,
   .copy-email,
   .credits,
-  .hero::before,
-  .hero::after {
+  .sky {
     display: none !important;
   }
   .role-card,
@@ -1329,5 +1459,19 @@ html.screens #contact .footer-bottom {
   .hero .cta-row {
     animation: none !important;
     opacity: 1;
+  }
+  /* Sky holds still: clouds static, sun/moon parked in the upper-right
+     quadrant, below the screen heading row. Twinkle stars stay at full opacity. */
+  .celestial,
+  .celestial-body,
+  .sky::after,
+  .twinkle {
+    animation: none !important;
+  }
+  .celestial {
+    transform: translateX(75vw);
+  }
+  .celestial-body {
+    transform: translateY(var(--arc-high));
   }
 }
