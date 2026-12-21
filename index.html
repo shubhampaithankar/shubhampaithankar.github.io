@@ -654,6 +654,51 @@
 
     activate(currentId());
   })();
+
+  // Reduced motion: the sky holds still and the sun or moon sets behind the
+  // top-right corner of the active screen's first window (.is-parked in
+  // styles.css). Scrolling moves the window, so the sprite is re-placed on scroll.
+  (function () {
+    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var sky = document.querySelector(".sky");
+    var sprite = sky.querySelector(".celestial-body");
+    var firstWindows = { top: ".hero .container", work: ".role-card", projects: ".project-card", stack: ".stack-list", contact: ".contact-panel" };
+    var FRAME_PX = 4;  // frames are a box-shadow this far outside the rect
+    var INSET_PX = 8;  // sprite right edge sits this far inside the frame's outer edge
+    var frameQueued = false;
+
+    function unpark() {
+      sky.classList.remove("is-parked");
+      sky.style.removeProperty("--park-x");
+      sky.style.removeProperty("--park-y");
+    }
+
+    function park() {
+      frameQueued = false;
+      var windowEl = motionQuery.matches && document.querySelector(firstWindows[document.documentElement.dataset.screen]);
+      var rect = windowEl && windowEl.getBoundingClientRect();
+      if (!rect || !rect.width) return unpark();
+      var size = sprite.offsetWidth;
+      sky.style.setProperty("--park-x", (rect.right + FRAME_PX - INSET_PX - size) + "px");
+      sky.style.setProperty("--park-y", (rect.top - FRAME_PX - size / 2) + "px");
+      sky.classList.add("is-parked");
+    }
+
+    function parkNextFrame() {
+      if (frameQueued || !motionQuery.matches) return;
+      frameQueued = true;
+      requestAnimationFrame(park);
+    }
+
+    window.addEventListener("hashchange", park);
+    window.addEventListener("load", park);
+    window.addEventListener("resize", parkNextFrame);
+    document.addEventListener("scroll", parkNextFrame, { capture: true, passive: true });
+    document.addEventListener("toggle", parkNextFrame, true);
+    motionQuery.addEventListener("change", park);
+
+    park();
+  })();
 </script>
 </body>
 </html>

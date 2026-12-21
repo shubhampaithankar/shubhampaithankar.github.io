@@ -1460,8 +1460,9 @@ html.screens #contact .footer-bottom {
     animation: none !important;
     opacity: 1;
   }
-  /* Sky holds still: clouds static, sun/moon parked in the upper-right
-     quadrant, below the screen heading row. Twinkle stars stay at full opacity. */
+  /* Sky holds still: clouds static, twinkle stars at full opacity, and the
+     sun or moon sets: parked low on the right with its lower half sunk below
+     the horizon (the viewport bottom, or the top of the mobile icon bar). */
   .celestial,
   .celestial-body,
   .sky::after,
@@ -1469,9 +1470,22 @@ html.screens #contact .footer-bottom {
     animation: none !important;
   }
   .celestial {
-    transform: translateX(75vw);
+    transform: translateX(78vw);
   }
   .celestial-body {
-    transform: translateY(var(--arc-high));
+    transform: translateY(calc(100dvh - var(--sky-horizon, 0px) - 50%));
+  }
+  @media (max-width: 479px) {
+    .celestial-body {
+      --sky-horizon: calc(48px + env(safe-area-inset-bottom));
+    }
+  }
+  /* With JS the sprite instead sets behind the top-right corner of the active
+     screen's first window; --park-x/--park-y are the sprite's top-left, in px. */
+  .sky.is-parked .celestial {
+    transform: translateX(var(--park-x));
+  }
+  .sky.is-parked .celestial-body {
+    transform: translateY(var(--park-y));
   }
 }
