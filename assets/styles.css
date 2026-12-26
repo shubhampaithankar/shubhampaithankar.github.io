@@ -40,7 +40,7 @@
 
 /* ---- Tokens ---- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --surface-base: #ede6d5;
   --surface-raised: #faf6ea;
@@ -66,6 +66,12 @@
   --cloud-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAAQCAYAAABA4nAoAAAAoUlEQVR42u3YoQ7CMBAG4DZpEAsahdz7PxGKoBAogsAwSwiEIzVc931yq2hyd+2f1vKj++38eP22mXa1QEK1p/HfMQwMNQDRxjcIZEwI7duC42VSVboSwvO/fxuG8GYOp2voJpj3Wye/xk+TEFp04doa+1NhRbuxEoJidpxmhiF/QlDAjmvcUJT1PINqfoMwolZkWF3gBiCaYT0WAAAAACkt2Bs9yUEn1y4AAAAASUVORK5CYII=");
   /* Last row of --sky-tile: continues the horizon band below the 512px tile. */
   --sky-base: #e9edf7;
+  /* Sky phases behind the arc: sunrise and sunset here, evening (rise) and
+     dawn (set) in dark. Base = the tile's top row, filling above it. */
+  --sky-rise-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACABAMAAADEwjUNAAAAD1BMVEXi0e/u0Ob41Nb838T97rZn+wayAAAAM0lEQVR42s3EURUAEBAAwdUADdAADeifyaa4Zz4GPpdEFkVxVdFEV1xDTLEU1xZHXIX1AJw9PrH3yDN/AAAAAElFTkSuQmCC");
+  --sky-rise-base: #e2d1ef;
+  --sky-set-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACABAMAAADEwjUNAAAAD1BMVEXVxurqv9z7vL7/vpT/wG56bOeqAAAAM0lEQVR42s3EURUAEBAAwdUADdAADeifyaa4Zz4GPpdEFkVxVdFEV1xDTLEU1xZHXIX1AJw9PrH3yDN/AAAAAElFTkSuQmCC");
+  --sky-set-base: #d5c6ea;
 
   --font-display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
@@ -104,28 +110,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface-base: #17131f;
-    --surface-raised: #272141;
-    --surface-sunken: #17131f;
-    --frame: #cfc9dd;
-    --ink-primary: #e6e2dc;
-    --ink-secondary: #b8b1cd;
-    --ink-muted: #a39bbd;
-    --accent: #ffcd75;
-    --accent-2: #8fd8e0;
-    --accent-wash: #2a2440;
-  --ok: #a7f070;
-  --ok-wash: #1c3d2a;
-    --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dxBK9lGsRDZQ4j3v1Mk6TN98BdDBvIYW9bdVQwAAPwabGN6dU09cyGKCgAA6AyO6/XqmnrmQhQVAADQGdzn49U19cyFKCoAAKAp+ACtiL4cgSPRXQAAAABJRU5ErkJggg==");
-    --starfield-display: block;
-    --cloud-display: none;
-    --celestial-sprite: var(--sprite-moon);
-    --sky-base: #2a2440;
-  }
-}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface-base: #17131f;
@@ -145,26 +129,10 @@
   --cloud-display: none;
   --celestial-sprite: var(--sprite-moon);
   --sky-base: #2a2440;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --surface-base: #ede6d5;
-  --surface-raised: #faf6ea;
-  --surface-sunken: #dfd5bc;
-  --frame: #26201a;
-  --ink-primary: #26201a;
-  --ink-secondary: #52483a;
-  --ink-muted: #60533f;
-  --accent: #a2263e;
-  --accent-2: #29366f;
-  --accent-wash: #f4dfd2;
-  --ok: #2f6b3a;
-  --ok-wash: #e3f1e1;
-  --sky-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACACAYAAAA27Cg+AAAAW0lEQVR42u3MMQqAQAxE0dz/Zl7AymoRxEIQVrCMJH2mD/5iyEAeY8t6u4oBAIBfg21/vLqmnrkQRQUAAHQG45heXVPPXIiiAgAAOoPzer26pp65EEUFAAA0BR+5q8bjE7pjoAAAAABJRU5ErkJggg==");
-  --starfield-display: none;
-  --cloud-display: block;
-  --celestial-sprite: var(--sprite-sun);
-  --sky-base: #e9edf7;
+  --sky-rise-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACABAMAAADEwjUNAAAAD1BMVEUjGj4xIEpDH0JRIzVYJh8kC9kOAAAAM0lEQVR42s3EURUAEBAAwdUADdAADeifyaa4Zz4GPpdEFkVxVdFEV1xDTLEU1xZHXIX1AJw9PrH3yDN/AAAAAElFTkSuQmCC");
+  --sky-rise-base: #231a3e;
+  --sky-set-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAACABAMAAADEwjUNAAAAD1BMVEUVJkAfLkoxMlJBL1BQLD4Bomu9AAAAM0lEQVR42s3EURUAEBAAwdUADdAADeifyaa4Zz4GPpdEFkVxVdFEV1xDTLEU1xZHXIX1AJw9PrH3yDN/AAAAAElFTkSuQmCC");
+  --sky-set-base: #152640;
 }
 
 /* ---- Pixel glyph masks ----
@@ -585,20 +553,6 @@ h3 {
 :root[data-theme="dark"] .theme-toggle .icon-moon {
   display: block;
 }
-@media (prefers-color-scheme: dark) {
-  .theme-toggle .icon-sun {
-    display: none;
-  }
-  .theme-toggle .icon-moon {
-    display: block;
-  }
-  :root[data-theme="light"] .theme-toggle .icon-sun {
-    display: block;
-  }
-  :root[data-theme="light"] .theme-toggle .icon-moon {
-    display: none;
-  }
-}
 
 .music-toggle {
   position: relative;
@@ -637,8 +591,8 @@ h3 {
 /* ---- Sky: one fixed world behind every screen ----
    z-index -1 paints above the canvas (the body background propagates there as
    the --sky-base fallback) and below all page content, so no other element
-   needs a stacking tweak. Everything here animates by transform or
-   background-position, in steps(), so it moves in pixel jumps. */
+   needs a stacking tweak. Everything here animates by transform,
+   background-position or opacity, in steps(), so it moves in hard jumps. */
 .sky {
   position: fixed;
   inset: 0;
@@ -651,6 +605,26 @@ h3 {
   background-size: 32px 512px;
   background-color: var(--sky-base);
   image-rendering: pixelated;
+  /* One sun or moon pass. The arc and the sky phases share both, so they stay
+     locked. The delay starts first paint at the apex, above the title window. */
+  --sky-pass: 120s;
+  --sky-delay: -60s;
+}
+/* Wide screens have room beside the title window and it is tall there, so
+   start left of it, not at the apex. */
+@media (min-width: 1024px) {
+  .sky {
+    --sky-delay: -19s;
+  }
+}
+/* Below 480px the horizon is the top of the fixed icon bar (404 has none). */
+@media (max-width: 479px) {
+  :root {
+    --sky-horizon: calc(48px + env(safe-area-inset-bottom));
+  }
+  .page-404 {
+    --sky-horizon: 0px;
+  }
 }
 .sky::before {
   content: "";
@@ -727,27 +701,79 @@ h3 {
   }
 }
 
+/* Sky phases: the sky changes colour as the sun or moon crosses. Light runs
+   sunrise, day, sunset; dark runs evening, night, dawn. Opacity only, six hard
+   steps per fade. They cover the base sky and stars; clouds and the sprite stay
+   above. Rise sits above set, so it hides set snapping back at the loop seam. */
+.sky-phase {
+  position: absolute;
+  inset: 0 0 var(--sky-horizon, 0px);
+  opacity: 0;
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: 32px 512px;
+  image-rendering: pixelated;
+  animation: var(--sky-pass) steps(6) var(--sky-delay) infinite;
+}
+.sky-phase-rise {
+  background-color: var(--sky-rise-base);
+  background-image: var(--sky-rise-tile);
+  animation-name: px-phase-rise;
+}
+.sky-phase-set {
+  background-color: var(--sky-set-base);
+  background-image: var(--sky-set-tile);
+  animation-name: px-phase-set;
+}
+@keyframes px-phase-rise {
+  0%,
+  8% {
+    opacity: 1;
+  }
+  28%,
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes px-phase-set {
+  0%,
+  66% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
 /* Sun (day) or moon (night): .celestial crosses left to right, .celestial-body
-   rides a parabola on top, so the path is an arc. Both steps() timings tick
-   every 120s/352 (about 4px at 1280 wide). The same negative delay keeps the
-   two in phase and starts the first paint 40% of the way across, near the apex (above the
-   phone-width title window); 768px and up overrides it below. */
+   rides a parabola on top, from below the horizon and back under it, so the
+   path is an arc. Both steps() timings tick every 120s/352 (about 4px at 1280
+   wide). */
 .celestial {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1; /* above the twinkle layers, which come later in the DOM */
-  animation: px-celestial-cross 120s steps(352) -48s infinite;
+  z-index: 1; /* above the twinkle and phase layers, which come later in the DOM */
+  animation: px-celestial-cross var(--sky-pass) steps(352) var(--sky-delay) infinite;
 }
 .celestial-body {
   --arc-high: 120px; /* sprite top at the apex: clears the screen heading row */
-  --arc-low: 66vh;
+  --arc-low: 100vh; /* sprite top at the viewport bottom: fully set */
   display: block;
   width: 48px;
   height: 48px;
   background: var(--celestial-sprite) 0 0 / 48px 48px no-repeat;
   image-rendering: pixelated;
-  animation: px-celestial-arc 120s steps(44) -48s infinite;
+  animation: px-celestial-arc var(--sky-pass) steps(44) var(--sky-delay) infinite;
+}
+@supports (height: 100dvh) {
+  .celestial-body {
+    --arc-low: 100dvh;
+  }
 }
 @media (min-width: 480px) {
   .celestial-body {
@@ -759,11 +785,6 @@ h3 {
 @media (min-width: 768px) {
   .celestial-body {
     --arc-high: 148px;
-  }
-  /* The title window is tall here, so start at the left of it, not the apex. */
-  .celestial,
-  .celestial-body {
-    animation-delay: -25s;
   }
 }
 @keyframes px-celestial-cross {
@@ -1466,19 +1487,33 @@ html.screens #contact .footer-bottom {
   .celestial,
   .celestial-body,
   .sky::after,
+  .sky-phase,
   .twinkle {
     animation: none !important;
   }
+  /* The phase matching a set sprite: sunset by day, dawn by night. About a
+     third of the stars stay (one starfield copy, one twinkle layer), above it
+     and under the moon. */
+  .sky-phase-set {
+    opacity: 1;
+  }
+  .sky::before {
+    background-image: var(--starfield-tile);
+  }
+  .sky::before,
+  .twinkle-a {
+    z-index: 1;
+  }
+  .twinkle-b,
+  .twinkle-c {
+    display: none;
+  }
   .celestial {
+    z-index: 2;
     transform: translateX(78vw);
   }
   .celestial-body {
     transform: translateY(calc(100dvh - var(--sky-horizon, 0px) - 50%));
-  }
-  @media (max-width: 479px) {
-    .celestial-body {
-      --sky-horizon: calc(48px + env(safe-area-inset-bottom));
-    }
   }
   /* With JS the sprite instead sets behind the top-right corner of the active
      screen's first window; --park-x/--park-y are the sprite's top-left, in px. */

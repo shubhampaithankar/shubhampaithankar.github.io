@@ -57,7 +57,7 @@
 </script>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><span class="celestial"><span class="celestial-body"></span></span><span class="twinkle twinkle-a"></span><span class="twinkle twinkle-b"></span><span class="twinkle twinkle-c"></span></div>
+<div class="sky" aria-hidden="true"><span class="celestial"><span class="celestial-body"></span></span><span class="twinkle twinkle-a"></span><span class="twinkle twinkle-b"></span><span class="twinkle twinkle-c"></span><span class="sky-phase sky-phase-set"></span><span class="sky-phase sky-phase-rise"></span></div>
 <a class="skip-link" href="#hero-heading">Skip to content</a>
 
 <header class="site-nav" id="site-nav">
@@ -125,7 +125,7 @@
                   <summary>Details</summary>
                   <ul>
                     <li>Led end-to-end revamp of the guest check-in module with upsell and integrated payment flows, lifting upsell conversion 35% and tripling check-in completion; added UIDAI and OCR identity verification, cutting verification time 60%.</li>
-                    <li>Re-engineered the automated guest-messaging (journey) module from the ground up, eliminating missed and duplicate sends and making scheduled guest campaigns reliable at scale.</li>
+                    <li>Rebuilt the automated guest-messaging (journey) module from the ground up with send checks and failure tracking, sharply reducing missed and duplicate messages; about 70% of client hotels now use it.</li>
                     <li>Integrated the Meta (Facebook/Instagram) and LINE messaging APIs into a unified guest inbox, cutting average response time 50%.</li>
                     <li>Drove agentic AI development adoption with Claude Code: authored team code conventions and AI-workflow practices, and built an internal MCP server used by the team, improving shipping velocity 40% and cutting repetitive manual coding effort 80%.</li>
                     <li>Introduced event escalation routing 100% of guest events to staff and missed staff actions to owners, cutting dropped tickets.</li>
@@ -467,12 +467,9 @@
   (function () {
     var root = document.documentElement;
     var toggle = document.getElementById("theme-toggle");
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
 
     function currentTheme() {
-      var attr = root.getAttribute("data-theme");
-      if (attr) return attr;
-      return mq.matches ? "dark" : "light";
+      return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }
     function reflect() {
       toggle.setAttribute("aria-pressed", String(currentTheme() === "dark"));
